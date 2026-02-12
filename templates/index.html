@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Call Taxi Booking</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #eef2f3;
+            padding: 40px;
+        }
+        .container {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            width: 600px;
+            margin: auto;
+            box-shadow: 0 0 15px rgba(0,0,0,0.2);
+        }
+        input, select {
+            width: 100%;
+            padding: 8px;
+            margin: 8px 0;
+        }
+        button {
+            padding: 10px;
+            background: #007bff;
+            color: white;
+            border: none;
+            width: 100%;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #0056b3;
+        }
+        .message {
+            margin-top: 10px;
+            font-weight: bold;
+        }
+        .taxi-box {
+            background: #f9f9f9;
+            margin-top: 15px;
+            padding: 10px;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>🚖 Call Taxi Booking System</h2>
+
+    <form method="POST">
+        <input type="number" name="customer_id" placeholder="Customer ID" required>
+
+        <label>Pickup Point</label>
+        <select name="pickup">
+            {% for point in points %}
+                <option value="{{ point }}">{{ point }}</option>
+            {% endfor %}
+        </select>
+
+        <label>Drop Point</label>
+        <select name="drop">
+            {% for point in points %}
+                <option value="{{ point }}">{{ point }}</option>
+            {% endfor %}
+        </select>
+
+        <input type="number" name="pickup_time" placeholder="Pickup Time (Minutes)" required>
+
+        <button type="submit">Book Taxi</button>
+    </form>
+
+    <div class="message">
+        {{ message }}
+    </div>
+
+    <hr>
+
+    <h3>Taxi Details</h3>
+
+    {% for taxi in taxis %}
+    <div class="taxi-box">
+        <strong>Taxi-{{ taxi.id }}</strong><br>
+        Earnings: Rs. {{ taxi.total_earnings }}
+
+        {% if taxi.bookings %}
+            <ul>
+                {% for booking in taxi.bookings %}
+                <li>
+                    Customer {{ booking.customer_id }} :
+                    {{ booking.from }} → {{ booking.to }} |
+                    {{ format_time(booking.pickup_time) }} - 
+                    {{ format_time(booking.drop_time) }} |
+                    Rs. {{ booking.amount }}
+                </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p>No bookings yet.</p>
+        {% endif %}
+    </div>
+    {% endfor %}
+
+</div>
+
+</body>
+</html>
